@@ -1,0 +1,95 @@
+; Siles Empire – Windows-Installationsfenster (Inno Setup)
+; Kleines Fenster im Querformat: Bild vom Hauptbildschirm, Installationsbalken mit Prozentzahl.
+#define AppName "Siles Empire"
+#ifndef AppVersion
+  #define AppVersion "1.0"
+#endif
+
+[Setup]
+AppId={{6B1E3C2A-5D4F-4E8B-9A71-51E5C0E5A001}
+AppName={#AppName}
+AppVersion={#AppVersion}
+AppPublisher=Silescrow
+SetupIconFile=icon.ico
+DefaultDirName={autopf}\{#AppName}
+DefaultGroupName={#AppName}
+DisableProgramGroupPage=yes
+OutputDir=..\dist
+OutputBaseFilename=Siles Empire Setup
+Compression=lzma2/normal
+SolidCompression=no
+WizardStyle=classic
+WizardSizePercent=100
+ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed=x64compatible
+UninstallDisplayName={#AppName}
+UninstallDisplayIcon={app}\Siles Empire.exe
+
+[Languages]
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+
+[Files]
+Source: "..\dist\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "welcome.bmp"; Flags: dontcopy
+Source: "install.bmp"; Flags: dontcopy
+Source: "finish.bmp"; Flags: dontcopy
+
+[Icons]
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\Siles Empire.exe"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\Siles Empire.exe"
+
+[Run]
+Filename: "{app}\Siles Empire.exe"; Description: "Siles Empire jetzt starten"; Flags: nowait postinstall skipifsilent
+
+[Code]
+var
+  PctLabel: TLabel;
+
+function Img(const FileName: String; Parent: TWinControl; L, T, W, H: Integer): TBitmapImage;
+begin
+  ExtractTemporaryFile(FileName);
+  Result := TBitmapImage.Create(WizardForm);
+  Result.Parent := Parent;
+  Result.SetBounds(L, T, W, H);
+  Result.Stretch := True;
+  Result.Bitmap.LoadFromFile(ExpandConstant('{tmp}\') + FileName);
+end;
+
+procedure InitializeWizard;
+var
+  I: TBitmapImage;
+begin
+  // Willkommen: das ganze Bild im Querformat füllt das Fenster
+  WizardForm.WizardBitmapImage.Visible := False;
+  I := Img('welcome.bmp', WizardForm.WelcomePage, 0, 0, WizardForm.WelcomePage.Width, WizardForm.WelcomePage.Height);
+  I.BringToFront;
+
+  // Installieren: Bild oben, darunter Balken und Prozentzahl
+  I := Img('install.bmp', WizardForm.InstallingPage, 0, 0, WizardForm.InstallingPage.Width, ScaleY(150));
+  WizardForm.StatusLabel.Top := ScaleY(160);
+  WizardForm.FilenameLabel.Visible := False;
+  WizardForm.ProgressGauge.Top := ScaleY(182);
+  WizardForm.ProgressGauge.Height := ScaleY(22);
+  PctLabel := TLabel.Create(WizardForm);
+  PctLabel.Parent := WizardForm.InstallingPage;
+  PctLabel.AutoSize := False;
+  PctLabel.Alignment := taCenter;
+  PctLabel.SetBounds(0, ScaleY(210), WizardForm.InstallingPage.Width, ScaleY(22));
+  PctLabel.Font.Size := 12;
+  PctLabel.Font.Style := [fsBold];
+  PctLabel.Caption := '0 %';
+
+  // Fertig: Bild oben, darunter Text und „Jetzt starten“
+  WizardForm.WizardBitmapImage2.Visible := False;
+  I := Img('finish.bmp', WizardForm.FinishedPage, 0, 0, WizardForm.FinishedPage.Width, ScaleY(200));
+  WizardForm.FinishedHeadingLabel.Visible := False;
+  WizardForm.FinishedLabel.SetBounds(ScaleX(16), ScaleY(208), WizardForm.FinishedPage.Width - ScaleX(32), ScaleY(40));
+  WizardForm.FinishedLabel.Caption := 'Siles Empire wurde installiert. Viel Spaß!';
+  WizardForm.RunList.SetBounds(ScaleX(16), ScaleY(252), WizardForm.FinishedPage.Width - ScaleX(32), ScaleY(40));
+end;
+
+procedure CurInstallProgressChanged(CurProgress, MaxProgress: Integer);
+begin
+  if MaxProgress > 0 then
+    PctLabel.Caption := IntToStr((CurProgress * 100) div MaxProgress) + ' %';
+end;

@@ -7,7 +7,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis --publish never"
+    "dist": "electron-builder --win dir --publish never"
   },
   "devDependencies": {
     "electron": "^33.2.0",
@@ -16,18 +16,27 @@
   "build": {
     "appId": "de.silescrow.silesempire",
     "productName": "Siles Empire",
-    "artifactName": "Siles Empire Setup ${version}.${ext}",
-    "files": ["main.js", "package.json"],
-    "extraResources": [{ "from": "game", "to": "game" }],
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "game",
+        "to": "game"
+      }
+    ],
     "compression": "normal",
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Siles Empire",
-      "language": "1031"
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "installer/icon.ico"
     }
   }
 }

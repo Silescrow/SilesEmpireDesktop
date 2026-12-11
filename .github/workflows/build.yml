@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -27,9 +29,25 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run dist
-      - name: Installationsdatei hochladen
-        uses: actions/upload-artifact@v4
+      - name: Inno Setup bereitstellen
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Installationsfenster bauen (Siles Empire Setup.exe)
+        shell: pwsh
+        run: |
+          $v = node -p "require('./package.json').version"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\setup.iss
+          Get-ChildItem dist\*.exe
+      - name: Version lesen
+        id: ver
+        shell: bash
+        run: echo "v=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+      # Als „Release“ hochladen – zählt nicht zum 500-MB-Speicher von GitHub Free (Dateien bis 2 GB)
+      - name: Installationsdatei als Release veröffentlichen
+        uses: softprops/action-gh-release@v2
         with:
-          name: Siles-Empire-Windows-Installer
-          path: dist/*.exe
-          retention-days: 30
+          tag_name: v${{ steps.ver.outputs.v }}-build${{ github.run_number }}
+          name: Siles Empire V${{ steps.ver.outputs.v }} (Build ${{ github.run_number }})
+          files: dist/Siles Empire Setup.exe
+          make_latest: true
