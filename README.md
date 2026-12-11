@@ -10,14 +10,20 @@ Hier entsteht die **Windows-Installationsdatei** von Siles Empire (später auch 
 
 - **Symbol:** goldenes „S“ mit Lorbeerkranz (`installer/icon.ico`). Installationsfenster: Inno Setup (`installer/setup.iss`), Querformat mit Bild vom Hauptbildschirm, Balken mit Prozent.
 
-## Ordner nach der Installation (wie bei großen Spielen)
+## Ordner nach der Installation (wie bei großen Studios)
 ```
 Siles Empire\
 ├── Siles Empire.exe      Spiel starten
-├── Spieldaten\           Spielcode, models\, models_hd\ (Originale), ui\, Töne …
-├── Spielstände\
+├── Data\
+│   ├── Core.pak          Spielcode, Texte, Töne
+│   ├── StoneAge.pak      Modelle + Bilder Steinzeit
+│   ├── Antiquity.pak     Modelle Antike (später je Epoche eine .pak)
+│   └── HD_Models.pak     Original-3D-Modelle 1:1
+├── Mods\                 eigene Dateien – haben Vorrang vor den .pak (z. B. Mods\models\wolf.glb)
+├── Saves\
 ├── Screenshots\
-├── resources\app.asar    Startprogramm + Prüfsummen (verpackt)
+├── resources\app.asar    Startprogramm (verpackt)
 └── unins000.exe          Deinstallieren
 ```
-**Echtheits-Prüfung:** Werden Code-Dateien in `Spieldaten` verändert, läuft der Einzelspieler weiter, aber Online bleibt gesperrt.
+**Echtheits-Prüfung:** Ist Core.pak verändert oder liegt etwas in Mods\, läuft der Einzelspieler weiter – Online bleibt gesperrt.
+**Bauen:** `scripts_pak.js` packt beim GitHub-Bau alles in die .pak-Dateien.

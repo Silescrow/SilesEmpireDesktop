@@ -30,13 +30,14 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 
 [Files]
 Source: "..\dist\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\game\*"; DestDir: "{app}\Spieldaten"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\pak\*.pak"; DestDir: "{app}\Data"; Flags: ignoreversion
 Source: "welcome.bmp"; Flags: dontcopy
 Source: "install.bmp"; Flags: dontcopy
 Source: "finish.bmp"; Flags: dontcopy
 
 [Dirs]
-Name: "{app}\Spielstände"; Permissions: users-modify
+Name: "{app}\Mods"; Permissions: users-modify
+Name: "{app}\Saves"; Permissions: users-modify
 Name: "{app}\Screenshots"; Permissions: users-modify
 
 [Icons]

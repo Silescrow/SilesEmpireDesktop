@@ -28,8 +28,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - name: Prüfsummen für die Echtheits-Prüfung
-        run: node scripts_manifest.js
+      - name: Packdateien bauen (Data\*.pak) und Prüfsummen
+        run: node scripts_pak.js
       - run: npm run dist
       - name: Inno Setup bereitstellen
         shell: pwsh
