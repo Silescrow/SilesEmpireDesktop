@@ -1,0 +1,35 @@
+# Baut bei jedem Push (oder per Knopf „Run workflow“) die Windows-Installationsdatei.
+# Spielcode kommt immer aus Silescrow/SilesEmpireGithub, die Original-Modelle aus models_hd/ in diesem Repo.
+name: Windows-Installer bauen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Spiel holen (SilesEmpireGithub)
+        uses: actions/checkout@v4
+        with:
+          repository: Silescrow/SilesEmpireGithub
+          path: game
+      - name: Original-Modelle (Ultra) dazulegen
+        shell: bash
+        run: |
+          rm -rf game/.git
+          mkdir -p game/models_hd
+          cp models_hd/*.glb game/models_hd/
+          ls game/models_hd | wc -l
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
+      - name: Installationsdatei hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Siles-Empire-Windows-Installer
+          path: dist/*.exe
+          retention-days: 30
