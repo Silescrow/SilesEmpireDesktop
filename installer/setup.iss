@@ -19,6 +19,8 @@ OutputBaseFilename=Siles Empire Setup
 Compression=lzma2/normal
 SolidCompression=no
 WizardStyle=classic
+ShowLanguageDialog=yes
+LanguageDetectionMethod=uilanguage
 WizardSizePercent=100
 ArchitecturesInstallIn64BitMode=x64compatible
 ArchitecturesAllowed=x64compatible
@@ -27,6 +29,16 @@ UninstallDisplayIcon={app}\Siles Empire.exe
 
 [Languages]
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
+
+[CustomMessages]
+de.Done=Siles Empire wurde installiert. Viel Spaß!
+en.Done=Siles Empire has been installed. Have fun!
+tr.Done=Siles Empire yüklendi. İyi eğlenceler!
+de.StartNow=Siles Empire jetzt starten
+en.StartNow=Start Siles Empire now
+tr.StartNow=Siles Empireı şimdi başlat
 
 [Files]
 Source: "..\dist\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -40,12 +52,15 @@ Name: "{app}\Mods"; Permissions: users-modify
 Name: "{app}\Saves"; Permissions: users-modify
 Name: "{app}\Screenshots"; Permissions: users-modify
 
+[INI]
+Filename: "{app}\settings.ini"; Section: "Game"; Key: "lang"; String: "{language}"
+
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\Siles Empire.exe"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\Siles Empire.exe"
 
 [Run]
-Filename: "{app}\Siles Empire.exe"; Description: "Siles Empire jetzt starten"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Siles Empire.exe"; Description: "{cm:StartNow}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 var
@@ -90,7 +105,7 @@ begin
   I := Img('finish.bmp', WizardForm.FinishedPage, 0, 0, WizardForm.FinishedPage.Width, ScaleY(200));
   WizardForm.FinishedHeadingLabel.Visible := False;
   WizardForm.FinishedLabel.SetBounds(ScaleX(16), ScaleY(208), WizardForm.FinishedPage.Width - ScaleX(32), ScaleY(40));
-  WizardForm.FinishedLabel.Caption := 'Siles Empire wurde installiert. Viel Spaß!';
+  WizardForm.FinishedLabel.Caption := CustomMessage('Done');
   WizardForm.RunList.SetBounds(ScaleX(16), ScaleY(252), WizardForm.FinishedPage.Width - ScaleX(32), ScaleY(40));
 end;
 

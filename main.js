@@ -53,6 +53,7 @@ app.whenReady().then(async () => {
     webPreferences: { contextIsolation: true, backgroundThrottling: false, preload: path.join(__dirname, 'preload.js'),
       additionalArguments: isModded() ? ['--se-modded=1'] : [] } });
   win.webContents.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && i.key === 'F11') win.setFullScreen(!win.isFullScreen()); });
-  win.loadURL('http://127.0.0.1:' + port + '/index.html?hd=1');
+  let lang = ''; try { const m = fs.readFileSync(path.join(BASE, 'settings.ini'), 'utf8').match(/lang\s*=\s*(de|en|tr)/); if (m) lang = '&instlang=' + m[1]; } catch (e) {}   // Sprache aus der Installation
+  win.loadURL('http://127.0.0.1:' + port + '/index.html?hd=1' + lang);
 });
 app.on('window-all-closed', () => app.quit());
