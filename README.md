@@ -7,3 +7,5 @@ Hier entsteht die **Windows-Installationsdatei** von Siles Empire (später auch 
 - **Bauen:** Bei jedem Push baut GitHub automatisch die Datei „Siles Empire Setup.exe“.
   Herunterladen: rechts auf der Repo-Seite unter **Releases** → neueste Version → „Siles Empire Setup.exe“.
 - **Starten:** Setup ausführen → Siles Empire im Startmenü und auf dem Desktop. Vollbild, F11 wechselt Fenster/Vollbild.
+
+- **Symbol:** goldenes „S“ mit Lorbeerkranz (`installer/icon.ico`). Installationsfenster: Inno Setup (`installer/setup.iss`), Querformat mit Bild vom Hauptbildschirm, Balken mit Prozent.
