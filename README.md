@@ -9,3 +9,15 @@ Hier entsteht die **Windows-Installationsdatei** von Siles Empire (später auch 
 - **Starten:** Setup ausführen → Siles Empire im Startmenü und auf dem Desktop. Vollbild, F11 wechselt Fenster/Vollbild.
 
 - **Symbol:** goldenes „S“ mit Lorbeerkranz (`installer/icon.ico`). Installationsfenster: Inno Setup (`installer/setup.iss`), Querformat mit Bild vom Hauptbildschirm, Balken mit Prozent.
+
+## Ordner nach der Installation (wie bei großen Spielen)
+```
+Siles Empire\
+├── Siles Empire.exe      Spiel starten
+├── Spieldaten\           Spielcode, models\, models_hd\ (Originale), ui\, Töne …
+├── Spielstände\
+├── Screenshots\
+├── resources\app.asar    Startprogramm + Prüfsummen (verpackt)
+└── unins000.exe          Deinstallieren
+```
+**Echtheits-Prüfung:** Werden Code-Dateien in `Spieldaten` verändert, läuft der Einzelspieler weiter, aber Online bleibt gesperrt.

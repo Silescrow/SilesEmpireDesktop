@@ -1,4 +1,4 @@
-; Siles Empire – Windows-Installationsfenster (Inno Setup)
+﻿; Siles Empire – Windows-Installationsfenster (Inno Setup)
 ; Kleines Fenster im Querformat: Bild vom Hauptbildschirm, Installationsbalken mit Prozentzahl.
 #define AppName "Siles Empire"
 #ifndef AppVersion
@@ -30,9 +30,14 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 
 [Files]
 Source: "..\dist\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\game\*"; DestDir: "{app}\Spieldaten"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "welcome.bmp"; Flags: dontcopy
 Source: "install.bmp"; Flags: dontcopy
 Source: "finish.bmp"; Flags: dontcopy
+
+[Dirs]
+Name: "{app}\Spielstände"; Permissions: users-modify
+Name: "{app}\Screenshots"; Permissions: users-modify
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\Siles Empire.exe"

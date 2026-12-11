@@ -18,13 +18,10 @@
     "productName": "Siles Empire",
     "files": [
       "main.js",
-      "package.json"
-    ],
-    "extraResources": [
-      {
-        "from": "game",
-        "to": "game"
-      }
+      "preload.js",
+      "manifest.json",
+      "package.json",
+      "installer/icon.ico"
     ],
     "compression": "normal",
     "win": {
@@ -37,6 +34,7 @@
         }
       ],
       "icon": "installer/icon.ico"
-    }
+    },
+    "asar": true
   }
 }
