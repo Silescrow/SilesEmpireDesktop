@@ -31,14 +31,35 @@ UninstallDisplayIcon={app}\Siles Empire.exe
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
+Name: "zh"; MessagesFile: "ChineseSimplified.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "pt"; MessagesFile: "compiler:Languages\Portuguese.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
 
 [CustomMessages]
 de.Done=Siles Empire wurde installiert. Viel Spaß!
 en.Done=Siles Empire has been installed. Have fun!
 tr.Done=Siles Empire yüklendi. İyi eğlenceler!
+zh.Done=Siles Empire 已安装。祝你玩得开心！
+ru.Done=Siles Empire установлена. Приятной игры!
+fr.Done=Siles Empire est installé. Amuse-toi bien !
+pl.Done=Siles Empire zostało zainstalowane. Miłej zabawy!
+es.Done=Siles Empire se ha instalado. ¡Diviértete!
+pt.Done=Siles Empire foi instalado. Diverte-te!
+ja.Done=Siles Empire のインストールが完了しました。楽しんでね！
 de.StartNow=Siles Empire jetzt starten
 en.StartNow=Start Siles Empire now
-tr.StartNow=Siles Empireı şimdi başlat
+tr.StartNow=Siles Empire'ı şimdi başlat
+zh.StartNow=立即启动 Siles Empire
+ru.StartNow=Запустить Siles Empire
+fr.StartNow=Lancer Siles Empire maintenant
+pl.StartNow=Uruchom teraz Siles Empire
+es.StartNow=Iniciar Siles Empire ahora
+pt.StartNow=Iniciar Siles Empire agora
+ja.StartNow=今すぐ Siles Empire を起動
 
 [Files]
 Source: "..\dist\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

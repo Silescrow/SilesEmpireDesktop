@@ -1,7 +1,7 @@
 {
   "name": "siles-empire",
   "productName": "Siles Empire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Siles Empire – Strategiespiel von Silescrow (PC-Fassung)",
   "author": "Silescrow",
   "main": "main.js",

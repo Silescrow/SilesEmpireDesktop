@@ -35,21 +35,25 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          # Chinesisch (vereinfacht) ist bei Inno Setup nur inoffiziell dabei – Sprachdatei aus dem Inno-Setup-Quellcode holen
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" -OutFile installer\ChineseSimplified.isl
       - name: Installationsfenster bauen (Siles Empire Setup.exe)
         shell: pwsh
         run: |
-          $v = node -p "require('./package.json').version"
+          $v = (Get-Content game\version.txt -Raw).Trim()   # Version wie im Spiel (z. B. 1.01)
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" installer\setup.iss
           Get-ChildItem dist\*.exe
       - name: Version lesen
         id: ver
         shell: bash
-        run: echo "v=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+        run: |
+          echo "v=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+          echo "gv=$(tr -d '[:space:]' < game/version.txt)" >> $GITHUB_OUTPUT
       # Als „Release“ hochladen – zählt nicht zum 500-MB-Speicher von GitHub Free (Dateien bis 2 GB)
       - name: Installationsdatei als Release veröffentlichen
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.v }}-build${{ github.run_number }}
-          name: Siles Empire V${{ steps.ver.outputs.v }} (Build ${{ github.run_number }})
+          name: Siles Empire V${{ steps.ver.outputs.gv }} (Build ${{ github.run_number }})
           files: dist/Siles Empire Setup.exe
           make_latest: true
